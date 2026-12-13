@@ -29,7 +29,7 @@ test('all public assets exist and client scripts parse',()=>{
 });
 test('supplied portfolio entries, prototype pages and poster media are complete',()=>{
  const entries=JSON.parse(read('portfolio-manifest.json'));
- assert.equal(entries.length,10);
+ assert.equal(entries.length,9);
  assert.equal(new Set(entries.map(entry=>entry.id)).size,entries.length);
  const byId=Object.fromEntries(entries.map(entry=>[entry.id,entry]));
  for(const [id,categories] of Object.entries({anticipate:['Web','Data'],forma:['Web','Software'],'poster-studies':['Creative']}))assert.deepEqual(byId[id].categories,categories);
@@ -40,7 +40,9 @@ test('supplied portfolio entries, prototype pages and poster media are complete'
  }
  for(const image of byId['poster-studies'].gallery)assert.ok(fs.existsSync(path.join(root,'portfolio-demos',image)),image+' missing');
  assert.deepEqual(byId.anticipate.links.map(link=>link.url),['https://anticipate-peak.com/','https://www.instagram.com/anticipate.peak/','https://www.youtube.com/@AnticipatePeak']);
- assert.equal(byId['automotive-edit'].draft,true);
+ assert.ok(read('index.html').includes('Automotive Motion Edit'));
+ assert.ok(fs.existsSync(path.join(root,'portfolio-demos/media/automotive-edit.mp4')));
+ assert.ok(fs.existsSync(path.join(root,'portfolio-demos/media/automotive-cover.jpg')));
  assert.ok(!/afterhours|coffee/i.test(read('index.html')+read('app.js')));
 });
 test('missing server configuration reports offline delivery',async()=>{

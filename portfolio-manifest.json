@@ -105,20 +105,6 @@
     "cover": null
   },
   {
-    "id": "automotive-edit",
-    "title": "Automotive Motion Edit",
-    "kind": "showcase",
-    "categories": [
-      "Creative"
-    ],
-    "description": "Supplied automotive montage demonstrating pacing, transitions and colour treatment.",
-    "demoPath": "automotive-edit.html",
-    "cover": "media/automotive-cover.jpg",
-    "video": "media/automotive-edit.mp4",
-    "draft": true,
-    "notes": "Confirm publication rights to edit, soundtrack and footage; preserve watermark and credits."
-  },
-  {
     "id": "poster-studies",
     "title": "Poster Studies",
     "kind": "concept",

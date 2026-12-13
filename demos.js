@@ -4,7 +4,6 @@ let cleanup=()=>{};
 const mount=(name,root)=>{
  cleanup();cleanup=()=>{};
  if(!root)return;
- if(name==='cut')mountCut(root);
  if(name==='signal')mountSignal(root);
  if(name==='frame')mountFrame(root);
  if(name==='flow')mountFlow(root);
@@ -13,34 +12,6 @@ function downloadText(name,text,type='text/plain'){
  const blob=new Blob([text],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
 function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
-function mountCut(root){
- root.innerHTML='<div class="demo-kicker">61 / CUT — SILENT KINETIC MOTION STUDY</div><h3>Words, arranged in time.</h3><p class="demo-disclaimer">Original browser-rendered motion graphics. No commercial footage or audio. This is an interactive demonstration, not a completed client edit.</p><canvas class="demo-canvas" id="cut-canvas" width="1280" height="720" aria-label="Abstract animated kinetic typography demonstration"></canvas><div class="demo-controls"><button type="button" id="cut-toggle">▶ PLAY</button><label for="cut-seek">PLAYHEAD</label><input id="cut-seek" class="demo-progress" type="range" min="0" max="24" step=".01" value="0"><span id="cut-time" class="demo-hint">00:00 / 00:24</span></div><p class="demo-hint">Four visual scenes · 24 seconds · silent</p>';
- const canvas=root.querySelector('#cut-canvas'),ctx=canvas.getContext('2d'),toggle=root.querySelector('#cut-toggle'),seek=root.querySelector('#cut-seek'),time=root.querySelector('#cut-time');
- let current=0,playing=false,old=0,frame=0;
- const scenes=[{bg:'#ea604a',fg:'#18151b',top:'01 / MOTION',big:'MOVE.',sub:'NOTHING STANDS STILL.'},{bg:'#b5f34b',fg:'#172419',top:'02 / INFORMATION',big:'SEE.',sub:'THE SIGNAL IN THE NOISE.'},{bg:'#76beff',fg:'#152537',top:'03 / EXPERIENCE',big:'FEEL.',sub:'DIGITAL, BUT ALIVE.'},{bg:'#ae8bff',fg:'#271a38',top:'04 / SYSTEMS',big:'BUILD.',sub:'THEN MAKE IT BETTER.'}];
- function draw(t){
- const w=canvas.width,h=canvas.height,s=Math.min(3,Math.floor(t/6)),sc=scenes[s],local=t-s*6,p=local/6;
- ctx.clearRect(0,0,w,h);ctx.fillStyle=sc.bg;ctx.fillRect(0,0,w,h);
- ctx.strokeStyle=sc.fg+'48';ctx.lineWidth=2;
- for(let x=-w;x<w*2;x+=90){ctx.beginPath();ctx.moveTo(x+(p*130),0);ctx.lineTo(x+w*.35+(p*130),h);ctx.stroke()}
- const angle=p*Math.PI*1.8;
- ctx.save();ctx.translate(w*.81,h*.4);ctx.rotate(angle);ctx.strokeStyle=sc.fg;ctx.lineWidth=35;ctx.beginPath();ctx.arc(0,0,235,0,Math.PI*1.55);ctx.stroke();ctx.restore();
- ctx.fillStyle=sc.fg;ctx.textAlign='left';ctx.font='700 28px monospace';ctx.fillText('PROJECT 61 / '+sc.top,54,62);
- const slide=Math.sin(Math.min(1,local/.55)*Math.PI/2),scale=1+.11*Math.sin(p*Math.PI);
- ctx.save();ctx.translate((1-slide)*-w*.25,0);ctx.scale(scale,scale);ctx.font='700 230px "Space Grotesk",sans-serif';ctx.fillText(sc.big,48/scale,390/scale);ctx.restore();
- ctx.font='700 27px monospace';ctx.fillText(sc.sub,60,485);
- ctx.fillRect(58,h-110,460,2);
- ctx.fillStyle=sc.fg;ctx.font='700 21px monospace';ctx.fillText('CREATIVE × TECHNICAL',58,h-62);
- ctx.textAlign='right';ctx.font='700 30px monospace';ctx.fillText('0'+(s+1)+' / 04',w-54,h-55);
- }
- const format=t=>'00:'+String(Math.floor(t)).padStart(2,'0');
- function update(){seek.value=current.toFixed(2);time.textContent=format(current)+' / 00:24';draw(current)}
- function tick(now){if(!playing)return;if(!old)old=now;current=Math.min(24,current+(now-old)/1000);old=now;update();if(current>=24){playing=false;toggle.textContent='↻ REPLAY';frame=0}else frame=requestAnimationFrame(tick)}
- toggle.addEventListener('click',()=>{if(playing){playing=false;cancelAnimationFrame(frame);toggle.textContent='▶ PLAY';return}if(current>=24)current=0;playing=true;old=0;toggle.textContent='❚❚ PAUSE';frame=requestAnimationFrame(tick)});
- seek.addEventListener('input',()=>{current=Number(seek.value);old=0;update()});
- update();
- cleanup=()=>{playing=false;cancelAnimationFrame(frame)};
-}
 function syntheticRows(){
  const rows=[];for(let i=0;i<24;i++){const month=i%12+1,year=i<12?2025:2026,group=i%2?'North':'South',cycle=Math.sin(i*.75)*13,trend=i*1.1;rows.push({period:year+'-'+String(month).padStart(2,'0'),group,visits:Math.round(115+trend+cycle+(i%2?17:0)),actions:Math.round(42+i*.68+Math.cos(i*.8)*8+(i%2?4:0))})}return rows;
 }
