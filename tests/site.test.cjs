@@ -17,15 +17,31 @@ async function withEnvironment(settings,fn){
  try{return await fn()}finally{global.fetch=priorFetch;for(const k of keys){if(old[k]===undefined)delete process.env[k];else process.env[k]=old[k]}}
 }
 const configured={RESEND_API_KEY:'re_test',INQUIRY_TO_EMAIL:'studio@example.com',INQUIRY_FROM_EMAIL:'studio@verified.example',TURNSTILE_SECRET_KEY:'secret-test',TURNSTILE_SITE_KEY:'site-test'};
-function good(){return {service:'video',deliverables:['Short-form videos'],other:'',description:'I need a story-led vertical video for our organization.',budget:'$150–$500',timeline:'Within 2–4 weeks',references:'',name:'Example Buyer',email:'buyer@example.com',company:'Sample',consent:true,website:'',turnstileToken:'valid-challenge-token'}}
+function good(){return {service:'creative',deliverables:['Short-form videos'],other:'',description:'I need a story-led vertical video for our organization.',budget:'$150–$500',timeline:'Within 2–4 weeks',references:'',name:'Example Buyer',email:'buyer@example.com',company:'Sample',consent:true,website:'',turnstileToken:'valid-challenge-token'}}
 test('all public assets exist and client scripts parse',()=>{
  const html=read('index.html');
- for(const item of ['styles.css','app.js','demos.js','inquiry.js','favicon.svg','og.svg','privacy.html'])assert.ok(fs.existsSync(path.join(root,item)),item+' missing');
- for(const script of ['app.js','demos.js','inquiry.js'])assert.doesNotThrow(()=>new vm.Script(read(script),{filename:script}));
+ for(const item of ['styles.css','app.js','portfolio.js','portfolio-manifest.json','demos.js','inquiry.js','favicon.svg','og.svg','privacy.html'])assert.ok(fs.existsSync(path.join(root,item)),item+' missing');
+ for(const script of ['app.js','portfolio.js','demos.js','inquiry.js'])assert.doesNotThrow(()=>new vm.Script(read(script),{filename:script}));
  for(const id of ['mosaic','world-detail','project-grid','project-dialog','project-form','turnstile-mount'])assert.ok(html.includes('id="'+id+'"'),'Missing #'+id);
  const cards=[...html.matchAll(/data-project="([^"]+)"/g)];
- assert.equal(cards.length,8,'Expected eight case studies/demos');
+ assert.equal(cards.length,8,'Expected eight original case studies/demos');
  assert.ok(!html.includes('61st idea'),'Private origin story leaked into homepage');
+});
+test('supplied portfolio entries, prototype pages and poster media are complete',()=>{
+ const entries=JSON.parse(read('portfolio-manifest.json'));
+ assert.equal(entries.length,10);
+ assert.equal(new Set(entries.map(entry=>entry.id)).size,entries.length);
+ const byId=Object.fromEntries(entries.map(entry=>[entry.id,entry]));
+ for(const [id,categories] of Object.entries({anticipate:['Web','Data'],forma:['Web','Software'],'poster-studies':['Creative']}))assert.deepEqual(byId[id].categories,categories);
+ for(const id of ['northline','forma','fieldwork','stockroom','pulse','market-lens']){
+  const demo=byId[id].demoPath;
+  assert.ok(fs.existsSync(path.join(root,'portfolio-demos',demo)),id+' demo missing');
+  for(const script of read('portfolio-demos/'+demo).matchAll(/<script>([\s\S]*?)<\/script>/g))assert.doesNotThrow(()=>new vm.Script(script[1]),id+' demo script invalid');
+ }
+ for(const image of byId['poster-studies'].gallery)assert.ok(fs.existsSync(path.join(root,'portfolio-demos',image)),image+' missing');
+ assert.deepEqual(byId.anticipate.links.map(link=>link.url),['https://anticipate-peak.com/','https://www.instagram.com/anticipate.peak/','https://www.youtube.com/@AnticipatePeak']);
+ assert.equal(byId['automotive-edit'].draft,true);
+ assert.ok(!/afterhours|coffee/i.test(read('index.html')+read('app.js')));
 });
 test('missing server configuration reports offline delivery',async()=>{
  await withEnvironment({},async()=>{

@@ -7,3 +7,8 @@ node_modules/
 coverage/
 playwright-report/
 test-results/
+
+# This edit requires local-only review and rights clearance before publication.
+portfolio-demos/automotive-edit.html
+portfolio-demos/media/automotive-edit.mp4
+portfolio-demos/media/automotive-cover.jpg

@@ -1,6 +1,6 @@
 // Project 61 inquiry endpoint for Vercel's Node.js Functions.
 // No database. Successful inquiries are sent as plain-text emails through Resend.
-const allowedServices=new Set(['video','data','web','software','unsure']);
+const allowedServices=new Set(['creative','video','data','web','software','unsure']);
 const text=(value,max=200)=>typeof value==='string'?value.trim().slice(0,max):'';
 const safeLine=(value,max=200)=>text(value,max).replace(/[\r\n]+/g,' ');
 function validEmail(address){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)&&address.length<=254}

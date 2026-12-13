@@ -1,6 +1,6 @@
 # Project 61 — four worlds, one studio
 
-A custom, interactive creative and technology studio portfolio for **video, data, web and software**.
+A custom, interactive creative and technology studio portfolio for **creative, data, web and software**.
 
 **Status:** This redesign is on the **redesign/four-worlds** branch for review. Production \`main\` is not being changed until the preview is approved.
 
