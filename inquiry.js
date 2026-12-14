@@ -6,6 +6,7 @@ const steps=Array.from(form.querySelectorAll('.form-step')),back=document.queryS
 const serviceMap={creative:['Graphic design','Poster or campaign concept','Short-form video','Cinematic edit','Motion graphics','Sound and colour'],data:['Data cleaning','Exploratory analysis','Interactive dashboard','Charts and reports','Statistical modelling','Python or R scripts'],web:['Website or landing page','Personal or business portfolio','Interactive experience','Website redesign','Responsive implementation','Publishing and deployment'],software:['Small web application','Workflow automation','Custom scripts','Data processing tool','API integration','Prototype and testing'],unsure:['Creative guidance','Technical guidance','Help with project scope','Cross-disciplinary project']};
 const serviceLabels={creative:'Creative',data:'Data',web:'Web',software:'Software',unsure:'Not sure yet'};
 let step=0,secured=false,widgetId=null,pending=false,submissionStarted=Date.now();
+let selectedProductId='';
 const field=id=>document.querySelector('#'+id);
 const checkedService=()=>form.querySelector('input[name="service"]:checked')?.value||'';
 function showError(msg){error.textContent=msg;error.hidden=false;error.focus?.({preventScroll:true})}
@@ -31,6 +32,7 @@ function chosenDeliverables(){return Array.from(form.querySelectorAll('input[nam
 function brief(){
  return {
  service:checkedService(),
+ serviceId:selectedProductId,
  deliverables:chosenDeliverables(),
  other:field('other-deliverables').value.trim(),
  description:field('project-description').value.trim(),
@@ -47,6 +49,7 @@ function brief(){
 }
 function formatBrief(data){
  return ['PROJECT 61 / CLIENT INQUIRY','', 'Service: '+(serviceLabels[data.service]||'Not selected'),
+ 'Catalogue service ID: '+(data.serviceId||'Not selected'),
  'Deliverables: '+(data.deliverables.length?data.deliverables.join(', '):'Not selected'),
  'Other needs: '+(data.other||'—'),'',
  'Description:',''+(data.description||'Not provided'),'', 'Budget (CAD): '+data.budget,
@@ -84,7 +87,7 @@ next.addEventListener('click',()=>{
  showStep(Math.min(4,step+1));
 });
 back.addEventListener('click',()=>showStep(Math.max(0,step-1)));
-form.querySelectorAll('input[name="service"]').forEach(el=>el.addEventListener('change',()=>renderDeliverables()));
+form.querySelectorAll('input[name="service"]').forEach(el=>el.addEventListener('change',()=>{selectedProductId='';renderDeliverables()}));
 field('project-description').addEventListener('input',()=>{field('description-count').textContent=field('project-description').value.length+' / 2500'});
 copy.addEventListener('click',async()=>{
  const value=formatBrief(brief());
@@ -133,6 +136,10 @@ form.addEventListener('submit',async e=>{
 });
 const params=new URLSearchParams(location.search);
 if(serviceMap[params.get('service')])selectService(params.get('service'));else renderDeliverables();
+const requestedId=params.get('service_id');
+if(requestedId&&/^[a-z0-9-]{1,80}$/.test(requestedId)){
+ fetch('/service-catalogue.json').then(r=>r.json()).then(data=>{const product=data.products.find(p=>p.id===requestedId&&p.division===checkedService());if(product){selectedProductId=product.id;const banner=document.createElement('p');banner.className='selected-service-note';banner.textContent='Selected service: '+product.name+' · '+(product.billing==='monthly'?'Request onboarding':'Request a quote');form.prepend(banner)}}).catch(()=>{});
+}
 showStep(0);
 setupBot();
 })();

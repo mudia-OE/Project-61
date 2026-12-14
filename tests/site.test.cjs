@@ -113,3 +113,27 @@ test('HTTP method restrictions are enforced',async()=>{
   assert.equal(res.statusCode,405);
  });
 });
+test('billing catalogue and gated links stay consistent',()=>{
+ const data=JSON.parse(read('service-catalogue.json'));
+ assert.equal(data.products.length,33);
+ assert.equal(new Set(data.products.map(p=>p.id)).size,33);
+ assert.deepEqual(Object.fromEntries(['web','software','data','creative'].map(d=>[d,data.products.filter(p=>p.division===d).length])),{web:6,software:6,data:6,creative:15});
+ assert.equal(data.products.filter(p=>p.billing==='monthly').length,5);
+ assert.equal(data.products.filter(p=>p.billing==='one_time').length,28);
+ for(const p of data.products){
+  assert.equal(p.currency,'CAD');
+  assert.equal(p.cta,p.billing==='monthly'?'request_onboarding':'request_quote');
+  if(p.pricing_status==='proposed_team_review')assert.equal(p.amount_cents,null);
+  else assert.ok(Number.isInteger(p.amount_cents)&&p.amount_cents>0);
+ }
+ for(const page of ['services','billing','terms','refund-policy'])assert.ok(fs.existsSync(path.join(root,page+'.html')));
+ for(const page of ['index.html','services.html','billing.html'])assert.ok(!/buy\.stripe\.com|billing\.stripe\.com/.test(read(page)));
+});
+test('provisional catalogue service IDs are rejected before delivery',async()=>{
+ await withEnvironment(configured,async()=>{
+  const req=good();req.serviceId='graphic-design-support';
+  const res=reply();await inquiry({method:'POST',headers:{'content-type':'application/json'},body:req},res);
+  assert.equal(res.statusCode,400);
+  assert.match(res.body.message,/unavailable/);
+ });
+});

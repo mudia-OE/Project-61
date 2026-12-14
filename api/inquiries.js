@@ -1,6 +1,8 @@
 // Project 61 inquiry endpoint for Vercel's Node.js Functions.
 // No database. Successful inquiries are sent as plain-text emails through Resend.
 const allowedServices=new Set(['creative','video','data','web','software','unsure']);
+const catalogue=require('../service-catalogue.json').products;
+const productsById=new Map(catalogue.map(p=>[p.id,p]));
 const text=(value,max=200)=>typeof value==='string'?value.trim().slice(0,max):'';
 const safeLine=(value,max=200)=>text(value,max).replace(/[\r\n]+/g,' ');
 function validEmail(address){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)&&address.length<=254}
@@ -20,6 +22,9 @@ module.exports=async function handler(req,res){
     description=text(data.description,2500),company=safeLine(data.company,120),
     other=safeLine(data.other,180),budget=safeLine(data.budget,60),timeline=safeLine(data.timeline,60),
     references=text(data.references,400),token=text(data.turnstileToken,2049);
+  const serviceId=text(data.serviceId,80);
+  const product=serviceId?productsById.get(serviceId):null;
+  if(serviceId&&(!product||product.division!==service||product.pricing_status==='proposed_team_review'))return res.status(400).json({message:'The selected catalogue service is unavailable.'});
   const deliverables=Array.isArray(data.deliverables)?data.deliverables.slice(0,16).filter(s=>typeof s==='string').map(s=>safeLine(s,90)):[];
   if(text(data.website,100))return res.status(400).json({message:'Unable to accept this request.'});
   if(!allowedServices.has(service)||name.length<2||!validEmail(email)||description.length<25||description.length>2500||data.consent!==true)
@@ -41,6 +46,7 @@ module.exports=async function handler(req,res){
       'NEW PROJECT 61 INQUIRY',
       '----------------------',
       'Service: '+service,
+      'Catalogue service: '+(product?product.name+' ('+product.id+')':'Not selected'),
       'Deliverables: '+(deliverables.join(', ')||'Not selected'),
       'Other needs: '+(other||'—'),
       'Budget (CAD): '+(budget||'Not sure'),

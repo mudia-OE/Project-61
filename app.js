@@ -36,6 +36,7 @@ function openWorld(id,opts={}){
  $('#detail-services').innerHTML=data.services.map(s=>'<div class="detail-service">'+s+'</div>').join('');
  $('#detail-projects').innerHTML='<div class="related-work">'+data.projects.map(([slug,label])=>'<button type="button" data-related="'+slug+'">'+label+' ↗</button>').join(' ')+'</div>';
  $('#detail-cta').setAttribute('href','#start');
+ $('#service-guide-link').setAttribute('href','/services?world='+id);
  $('#detail-cta').dataset.service=id;
  detail.hidden=false;
  if(opts.scroll!==false){requestAnimationFrame(()=>detail.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'}))}
