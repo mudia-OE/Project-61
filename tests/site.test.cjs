@@ -131,7 +131,7 @@ test('billing catalogue and gated links stay consistent',()=>{
 });
 test('provisional catalogue service IDs are rejected before delivery',async()=>{
  await withEnvironment(configured,async()=>{
-  const req=good();req.serviceId='graphic-design-support';
+  const req=good();req.serviceId='poster-design';
   const res=reply();await inquiry({method:'POST',headers:{'content-type':'application/json'},body:req},res);
   assert.equal(res.statusCode,400);
   assert.match(res.body.message,/unavailable/);

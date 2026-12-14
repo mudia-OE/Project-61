@@ -1,6 +1,8 @@
 {
   "mode": "disabled",
   "live_approved": false,
-  "policy_approved": false,
-  "portal_url": null
+  "policy_approved": true,
+  "portal_url": null,
+  "public_self_serve_approved": false,
+  "subscription_links": {}
 }
