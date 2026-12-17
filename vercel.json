@@ -1,6 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "rewrites": [
     {
       "source": "/start",
@@ -11,8 +13,16 @@
       "destination": "/index.html"
     },
     {
+      "source": "/work/anticipate",
+      "destination": "/work/anticipate.html"
+    },
+    {
       "source": "/work/:slug",
       "destination": "/index.html"
+    },
+    {
+      "source": "/services/:slug",
+      "destination": "/services/:slug.html"
     },
     {
       "source": "/privacy",
@@ -36,6 +46,14 @@
     }
   ],
   "headers": [
+    {
+      "source": "/start",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/work",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
     {
       "source": "/(.*)",
       "headers": [

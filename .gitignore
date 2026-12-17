@@ -7,6 +7,7 @@ node_modules/
 coverage/
 playwright-report/
 test-results/
+dist/
 
 # This edit requires local-only review and rights clearance before publication.
 portfolio-demos/automotive-edit.html

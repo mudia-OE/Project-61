@@ -101,7 +101,7 @@ function registerPortfolio(entries){
    const card=document.createElement('button');card.type='button';
    card.className='project-card';card.dataset.project=id;card.dataset.category=worlds.join(' ');
    const cover=entry.cover?'/portfolio-demos/'+entry.cover:null;
-   const poster=cover?'<img src="'+escapeHtml(cover)+'" alt="'+escapeHtml(entry.title)+' preview" loading="lazy">':'<span class="poster-giant">'+escapeHtml(entry.title).replace(/ /g,'<br>')+'</span>';
+   const poster=cover?'<img src="'+escapeHtml(cover)+'" alt="'+escapeHtml(entry.title)+' preview" width="640" height="480" decoding="async" loading="lazy">':'<span class="poster-giant">'+escapeHtml(entry.title).replace(/ /g,'<br>')+'</span>';
    card.innerHTML='<span class="project-poster poster-kit poster-kit-'+escapeHtml(worlds[0])+'">'+
     '<span class="poster-top">'+escapeHtml(tag)+'</span>'+poster+
     '<span class="poster-bottom">'+escapeHtml(entry.draft?'LOCAL REVIEW ONLY':entry.kind==='concept'?'FICTIONAL CONCEPT':'SELECTED WORK')+'</span></span>'+

@@ -2,7 +2,7 @@
 
 A custom, interactive creative and technology studio portfolio for **creative, data, web and software**.
 
-**Status:** This redesign is on the **redesign/four-worlds** branch for review. Production \`main\` is not being changed until the preview is approved.
+**Status:** The public site is hosted on Vercel. Launch search work is local and must not be deployed until the production domain and inquiry delivery are confirmed. See [LAUNCH.md](LAUNCH.md).
 
 ## Experience
 

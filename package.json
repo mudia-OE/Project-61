@@ -4,6 +4,8 @@
   "private": true,
   "description": "Project 61 independent creative and technology studio",
   "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint": "node --check scripts/build.mjs && node --check app.js && node --check services.js && node --check inquiry.js",
     "test": "node --test tests/*.test.cjs"
   },
   "engines": {
