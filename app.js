@@ -4,9 +4,9 @@ const $=(s,root=document)=>root.querySelector(s);
 const $$=(s,root=document)=>Array.from(root.querySelectorAll(s));
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
 const worldData={
-creative:{number:'01',title:'IDEAS<br>MADE VISIBLE.',description:'Visual concepts, design and motion built around the story you want to tell. From posters and campaign studies to edits and explainers, the details should be intentional and the process straightforward.',services:['Graphic design & poster concepts','Creative direction & campaign ideas','Reels, Shorts & social video','Story-first editing','Kinetic typography & motion graphics','Sound design & colour treatment'],projects:[['barkley','Anticipate Reel'],['cut','Automotive Motion Edit']]},
+creative:{number:'03',title:'IDEAS<br>MADE VISIBLE.',description:'Visual concepts, design and motion built around the story you want to tell. From posters and campaign studies to edits and explainers, the details should be intentional and the process straightforward.',services:['Graphic design & poster concepts','Creative direction & campaign ideas','Reels, Shorts & social video','Story-first editing','Kinetic typography & motion graphics','Sound design & colour treatment'],projects:[['barkley','Anticipate Reel'],['cut','Automotive Motion Edit']]},
 data:{number:'02',title:'FIND<br>THE SIGNAL.',description:'From messy spreadsheets to interpretable models, we connect the numbers to the question that matters. Careful methods, clear communication, and no invented certainty.',services:['Data cleaning & preparation','Python / R analysis','Interactive dashboards','Charts & data storytelling','Exploratory & statistical analysis','Practical predictive modelling'],projects:[['haliburton','Comeback Model'],['timemachine','NBA Time Machine'],['signal','61 / SIGNAL']]},
-web:{number:'03',title:'DIGITAL<br>WITH A POINT.',description:'Distinctive websites should also be useful. We design and build responsive digital experiences that are clear, accessible and grounded in what the audience actually needs.',services:['Landing pages & portfolios','Editorial and content-driven sites','Responsive UI engineering','Interactive experiences','Performance & accessibility basics','Launch and hosting support'],projects:[['anticipate','Anticipate Website'],['frame','61 / FRAME']]},
+web:{number:'01',title:'DIGITAL<br>WITH A POINT.',description:'Distinctive websites should also be useful. We design and build responsive digital experiences that are clear, accessible and grounded in what the audience actually needs.',services:['Landing pages & portfolios','Editorial and content-driven sites','Responsive UI engineering','Interactive experiences','Performance & accessibility basics','Launch and hosting support'],projects:[['anticipate','Anticipate Website'],['frame','61 / FRAME']]},
 software:{number:'04',title:'MAKE IT<br>FUNCTION.',description:'Small, thoughtfully scoped tools can solve large everyday frustrations. We translate workflows into practical applications, automations and custom scripts.',services:['Lightweight custom applications','Data workflow tooling','Browser-based utilities','Automation scripts','API connections where appropriate','Prototype-to-release support'],projects:[['flow','61 / FLOW']]}
 };
 const projectData={
@@ -21,6 +21,12 @@ frame:{tag:'ORIGINAL INTERACTIVE DEMO / WEB',title:'61 / FRAME: Design is a livi
 };
 window.Project61={projectData,worldData,openProject,openWorld,registerPortfolio};
 const mosaic=$('#mosaic'),detail=$('#world-detail'),tiles=$$('.world-tile');
+const capabilityChoices={
+ creative:['Graphic design','Poster or campaign concept','Short-form video','Cinematic edit','Motion graphics','Sound and colour'],
+ data:['Data cleaning','Python or R scripts','Interactive dashboard','Charts and reports','Exploratory analysis','Statistical modelling'],
+ web:['Website or landing page','Personal or business portfolio','Responsive implementation','Interactive experience','Responsive implementation','Publishing and deployment'],
+ software:['Small web application','Data processing tool','Small web application','Workflow automation','API integration','Prototype and testing']
+};
 let selectedWorld=null,lastWorldTrigger=null,lastProjectTrigger=null,dialogOldHash=null;
 function openWorld(id,opts={}){
  if(!worldData[id])return;
@@ -33,7 +39,7 @@ function openWorld(id,opts={}){
  $('#detail-index').textContent='WORLD '+data.number+' / 04';
  $('#detail-title').innerHTML=data.title;
  $('#detail-description').textContent=data.description;
- $('#detail-services').innerHTML=data.services.map(s=>'<div class="detail-service">'+s+'</div>').join('');
+ $('#detail-services').innerHTML=data.services.map((s,i)=>'<a class="detail-service" href="/?service='+id+'&deliverable='+encodeURIComponent(capabilityChoices[id][i])+'#start" aria-label="Start a '+s+' project request">'+s+'</a>').join('');
  $('#detail-projects').innerHTML='<div class="related-work">'+data.projects.map(([slug,label])=>'<button type="button" data-related="'+slug+'">'+label+' ↗</button>').join(' ')+'</div>';
  $('#detail-cta').setAttribute('href','#start');
  $('#service-guide-link').setAttribute('href','/services?world='+id);

@@ -136,10 +136,13 @@ form.addEventListener('submit',async e=>{
 });
 const params=new URLSearchParams(location.search);
 if(serviceMap[params.get('service')])selectService(params.get('service'));else renderDeliverables();
+const requestedDeliverable=params.get('deliverable');
+const knownDeliverable=serviceMap[checkedService()]?.includes(requestedDeliverable);
+if(knownDeliverable){renderDeliverables();const choice=[...field('deliverables').querySelectorAll('input')].find(el=>el.value===requestedDeliverable);if(choice)choice.checked=true;}
 const requestedId=params.get('service_id');
 if(requestedId&&/^[a-z0-9-]{1,80}$/.test(requestedId)){
  fetch('/service-catalogue.json').then(r=>r.json()).then(data=>{const product=data.products.find(p=>p.id===requestedId&&p.division===checkedService());if(product){selectedProductId=product.id;const banner=document.createElement('p');banner.className='selected-service-note';banner.textContent='Selected service: '+product.name+' · '+(product.billing==='monthly'?'Request onboarding':'Request a quote');form.prepend(banner)}}).catch(()=>{});
 }
-showStep(0);
+showStep(knownDeliverable?1:0);
 setupBot();
 })();
