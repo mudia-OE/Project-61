@@ -3,7 +3,7 @@
 ## Audit and current baseline
 
 - Stack: static HTML, CSS and vanilla JavaScript, plus two Vercel Node.js inquiry functions. The service catalogue and portfolio modal were previously populated by JavaScript. The new build emits crawlable service guides and a case study as HTML.
-- Current Vercel project: `project-61` in `mudia-oe`. The verified existing production alias is `https://project-61-mudia-oe.vercel.app/`; the branch preview host is `https://project-61-git-redesign-four-worlds-mudia-oe.vercel.app/`. Neither has been confirmed as the intended long term canonical domain.
+- Current Vercel project: `project-61` in `mudia-oe`. The approved canonical address is `https://project-61-a.vercel.app/`; `https://project-61-mudia-oe.vercel.app/` redirects there. The branch preview host is `https://project-61-git-redesign-four-worlds-mudia-oe.vercel.app/`.
 - Source routes before this work: `/`, `/services`, `/billing`, `/terms`, `/refund-policy`, `/privacy`, plus home rewrites for `/start`, `/work`, and `/work/:slug`.
 - Mobile resource baseline from the existing source: HTML 24,364 B, stylesheet about 43.8 KB, four local JavaScript files about 43 KB total, automotive poster 137,506 B, automotive video 6,839,010 B. The video loads only inside the opened portfolio item. A mobile browser render showed the home text and portfolio card labels, but no canonical or robots metadata. The services catalogue text was injected after JavaScript ran. These are transfer-size indicators, **not** Lighthouse or Core Web Vitals measurements. Record a throttled Lighthouse mobile run before launch and compare after launch; LCP, CLS and INP were not available in this environment.
 
@@ -17,7 +17,7 @@ Indexable routes: `/`, `/services`, `/services/web-design`, `/services/software-
 
 ## Launch blockers
 
-1. Confirm the single public HTTPS production domain. Set `SITE_URL` for Production only and select one canonical host. Set permanent redirects for any other production domains or aliases once the final host is known; do not redirect branch previews to production. Check `www` and apex behavior if both are assigned.
+1. `project-61-a.vercel.app` is the approved canonical production address. If the studio adopts a custom domain later, update `SITE_URL`, the Vercel host redirect and Search Console property together. Keep branch previews out of search.
 2. Build and inspect a Vercel **preview** before production. Confirm `/api/config` and `/api/inquiries` are still routed to Vercel Functions with the `dist` output. The static local server cannot prove this. Use a test Resend recipient and test Turnstile configuration; do not send a live client inquiry.
 3. Confirm production sender domain, Resend key, destination inbox and Turnstile hostnames. The fallback email and copy controls remain available, but web submission should be tested end to end with a test destination before launch.
 4. Verify a raster share card on the target social platforms. The existing branded SVG has valid 1200×630 dimensions, but some social scrapers do not render SVG cards reliably. A PNG or JPEG derivative should be made and previewed before the launch share campaign.
