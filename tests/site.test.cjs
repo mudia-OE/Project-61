@@ -22,7 +22,7 @@ test('all public assets exist and client scripts parse',()=>{
  const html=read('index.html');
  for(const item of ['styles.css','app.js','portfolio.js','portfolio-manifest.json','demos.js','inquiry.js','favicon.svg','og.svg','privacy.html'])assert.ok(fs.existsSync(path.join(root,item)),item+' missing');
  for(const script of ['app.js','portfolio.js','demos.js','inquiry.js'])assert.doesNotThrow(()=>new vm.Script(read(script),{filename:script}));
- for(const id of ['mosaic','world-detail','project-grid','project-dialog','project-form','turnstile-mount'])assert.ok(html.includes('id="'+id+'"'),'Missing #'+id);
+ for(const id of ['mosaic','world-detail','project-grid','project-dialog','project-form','step-submit','copy-brief'])assert.ok(html.includes('id="'+id+'"'),'Missing #'+id);
  const cards=[...html.matchAll(/data-project="([^"]+)"/g)];
  assert.equal(cards.length,8,'Expected eight original case studies/demos');
  assert.ok(!html.includes('61st idea'),'Private origin story leaked into homepage');

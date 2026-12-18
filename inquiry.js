@@ -2,10 +2,10 @@
 'use strict';
 const form=document.querySelector('#project-form');
 if(!form)return;
-const steps=Array.from(form.querySelectorAll('.form-step')),back=document.querySelector('#step-back'),next=document.querySelector('#step-next'),send=document.querySelector('#step-submit'),error=document.querySelector('#form-error'),status=document.querySelector('#form-status'),copy=document.querySelector('#copy-brief'),emailBrief=document.querySelector('#email-brief');
+const steps=Array.from(form.querySelectorAll('.form-step')),back=document.querySelector('#step-back'),next=document.querySelector('#step-next'),send=document.querySelector('#step-submit'),error=document.querySelector('#form-error'),copy=document.querySelector('#copy-brief');
 const serviceMap={creative:['Graphic design','Poster or campaign concept','Short-form video','Cinematic edit','Motion graphics','Sound and colour'],data:['Data cleaning','Exploratory analysis','Interactive dashboard','Charts and reports','Statistical modelling','Python or R scripts'],web:['Website or landing page','Personal or business portfolio','Interactive experience','Website redesign','Responsive implementation','Publishing and deployment'],software:['Small web application','Workflow automation','Custom scripts','Data processing tool','API integration','Prototype and testing'],unsure:['Creative guidance','Technical guidance','Help with project scope','Cross-disciplinary project']};
 const serviceLabels={creative:'Creative',data:'Data',web:'Web',software:'Software',unsure:'Not sure yet'};
-let step=0,secured=false,widgetId=null,pending=false,submissionStarted=Date.now();
+let step=0;
 let selectedProductId='';
 const field=id=>document.querySelector('#'+id);
 const checkedService=()=>form.querySelector('input[name="service"]:checked')?.value||'';
@@ -44,7 +44,7 @@ function brief(){
  company:field('client-company').value.trim(),
  consent:field('client-consent').checked,
  website:field('website-trap').value.trim(),
- startedAt:submissionStarted
+ startedAt:Date.now()
  };
 }
 function formatBrief(data){
@@ -94,49 +94,14 @@ copy.addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(value);const prev=copy.textContent;copy.textContent='✓ COPIED TO CLIPBOARD';setTimeout(()=>copy.textContent=prev,2400)}
  catch{const a=document.createElement('textarea');a.value=value;document.body.append(a);a.select();document.execCommand('copy');a.remove();copy.textContent='✓ BRIEF COPIED'}
 });
-emailBrief.addEventListener('click',()=>{
- const subject='Project 61 inquiry / '+(serviceLabels[checkedService()]||'New project');
- emailBrief.href='mailto:project61studios@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(formatBrief(brief()));
-});
-async function setupBot(){
- const mount=field('turnstile-mount'),message=field('bot-status');
- try{
- const response=await fetch('/api/config',{headers:{Accept:'application/json'}});
- if(!response.ok)throw new Error('Missing configuration');
- const data=await response.json();
- if(!data.enabled||!data.siteKey){message.textContent='Automatic submission is unavailable. Use Email My Brief below to open your email app with this request.';return}
- const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;
- script.onload=()=>{
- if(!window.turnstile){message.textContent='Security check unavailable. Try again or email us.';return}
- try{widgetId=window.turnstile.render(mount,{sitekey:data.siteKey,theme:'dark',callback:()=>{secured=true;message.textContent='Security check complete.'},'expired-callback':()=>{secured=false;message.textContent='Security check expired. Please retry.'},'error-callback':()=>{secured=false;message.textContent='Could not complete security check.'}});message.textContent='Complete the security check before submitting.'}
- catch{message.textContent='Security check unavailable. Try again or email us.'}
- };
- script.onerror=()=>{message.textContent='Security check could not load. Check your connection or email us.'};
- document.head.append(script);
- }catch{message.textContent='Automatic submission is unavailable. Use Email My Brief below to open your email app with this request.'}
-}
-form.addEventListener('submit',async e=>{
- e.preventDefault();if(pending)return;
- let msg=validate(4);if(msg){showError(msg);return}
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const msg=validate(4);
+ if(msg){showError(msg);return}
+ clearError();
  const data=brief();
- if(!secured||!window.turnstile||widgetId===null){showError('Secure online submission is not available yet. Copy your brief or email us directly.');return}
- const token=window.turnstile.getResponse(widgetId);
- if(!token){showError('Please complete the security check.');return}
- data.turnstileToken=token;
- pending=true;send.disabled=true;send.innerHTML='SENDING…';clearError();
- status.className='';status.textContent='';
- try{
- const response=await fetch('/api/inquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
- const responseData=await response.json().catch(()=>({}));
- if(!response.ok)throw new Error(responseData.message||'Unable to send your inquiry right now.');
- status.className='form-status-success';
- status.textContent='✓ Your project brief was accepted for delivery. We will review it and respond by email.';
- form.querySelectorAll('input,textarea,select,button').forEach(el=>el.disabled=true);
- }catch(err){
- status.className='form-status-error';status.textContent='Message not sent. '+err.message+' Your brief is still here. You can copy it or email us.';
- secured=false;
- try{window.turnstile?.reset(widgetId)}catch{}
- }finally{pending=false;if(!form.querySelector('input:disabled')){send.disabled=false;send.innerHTML='SUBMIT PROJECT <span>↗</span>'}}
+ const subject='Project 61 inquiry / '+serviceLabels[data.service];
+ window.location.href='mailto:project61studios@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(formatBrief(data));
 });
 const params=new URLSearchParams(location.search);
 if(serviceMap[params.get('service')])selectService(params.get('service'));else renderDeliverables();
@@ -164,5 +129,4 @@ if(location.hash==='#start'||location.pathname==='/start'){
  else window.addEventListener('project61:portfolio-ready',alignRequest,{once:true});
  window.addEventListener('load',alignRequest,{once:true});
 }
-setupBot();
 })();

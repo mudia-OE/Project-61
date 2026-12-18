@@ -48,9 +48,13 @@ node --test tests/site.test.cjs
 
 **Do not point production at the redesign branch until approved.** The live domain has not been set by this repository.
 
-### Configure real email delivery
+### Inquiry email drafts
 
-The project builder will **not** claim an inquiry was submitted unless the backend sends a real email successfully.
+The project builder opens the visitor's email app with a prefilled draft addressed to `project61studios@gmail.com`. The visitor reviews and sends it. The form does not claim delivery, and Copy My Brief remains available when no email app is configured. No mail provider or bot-check credentials are needed for this flow.
+
+### Optional server email endpoint
+
+The server email endpoint is retained for a possible future provider integration. It is not called by the current project builder.
 
 Set the following environment variables in **Vercel → Project Settings → Environment Variables**:
 
