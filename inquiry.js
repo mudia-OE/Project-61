@@ -144,5 +144,13 @@ if(requestedId&&/^[a-z0-9-]{1,80}$/.test(requestedId)){
  fetch('/service-catalogue.json').then(r=>r.json()).then(data=>{const product=data.products.find(p=>p.id===requestedId&&p.division===checkedService());if(product){selectedProductId=product.id;const banner=document.createElement('p');banner.className='selected-service-note';banner.textContent='Selected service: '+product.name+' · '+(product.billing==='monthly'?'Request onboarding':'Request a quote');form.prepend(banner)}}).catch(()=>{});
 }
 showStep(knownDeliverable?1:0);
+// Portfolio cards are added after the browser's initial hash jump. Align the
+// request form again once that content has its final height.
+if(location.hash==='#start'||location.pathname==='/start'){
+ const alignRequest=()=>requestAnimationFrame(()=>field('builder').scrollIntoView({behavior:'instant',block:'start'}));
+ if(window.Project61PortfolioReady)alignRequest();
+ else window.addEventListener('project61:portfolio-ready',alignRequest,{once:true});
+ window.addEventListener('load',alignRequest,{once:true});
+}
 setupBot();
 })();

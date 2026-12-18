@@ -121,6 +121,8 @@ function registerPortfolio(entries){
  const selected=$('.work-filter.active');if(selected&&selected.dataset.filter!=='all')selected.click();
  const hash=location.hash.startsWith('#project/')?decodeURIComponent(location.hash.slice(9)):null;
  if(hash&&projectData[hash])openProject(hash,{push:false});
+ window.Project61PortfolioReady=true;
+ window.dispatchEvent(new Event('project61:portfolio-ready'));
 }
 function openProject(slug,options={}){
  const p=projectData[slug];if(!p)return;
