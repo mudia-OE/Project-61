@@ -1,0 +1,124 @@
+[
+  {
+    "id": "anticipate",
+    "title": "Anticipate",
+    "kind": "client",
+    "categories": [
+      "Web",
+      "Data"
+    ],
+    "description": "Independent NBA research and film, with original investigations, interactive player comparisons and statistical visualizations.",
+    "demoPath": "anticipate.html",
+    "cover": null,
+    "links": [
+      {
+        "label": "Website",
+        "url": "https://anticipate-peak.com/"
+      },
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/anticipate.peak/"
+      },
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@AnticipatePeak"
+      }
+    ],
+    "notes": "Client status supplied by owner. Social URLs taken from official website footer; direct channel access unavailable."
+  },
+  {
+    "id": "project-61",
+    "title": "Project 61 Studio",
+    "kind": "internal",
+    "categories": [
+      "Web"
+    ],
+    "description": "Our own studio website and digital identity.",
+    "demoPath": null,
+    "cover": null
+  },
+  {
+    "id": "northline",
+    "title": "Northline Contracting",
+    "kind": "concept",
+    "categories": [
+      "Web"
+    ],
+    "description": "Responsive service website with simulated quote estimator.",
+    "demoPath": "northline.html",
+    "cover": null
+  },
+  {
+    "id": "forma",
+    "title": "Forma Supply",
+    "kind": "concept",
+    "categories": [
+      "Web",
+      "Software"
+    ],
+    "description": "Product catalogue, filters, shopping cart and simulated checkout.",
+    "demoPath": "forma.html",
+    "cover": null
+  },
+  {
+    "id": "fieldwork",
+    "title": "Fieldwork",
+    "kind": "concept",
+    "categories": [
+      "Software"
+    ],
+    "description": "Job scheduling and management with local sample records.",
+    "demoPath": "fieldwork.html",
+    "cover": null
+  },
+  {
+    "id": "stockroom",
+    "title": "Stockroom",
+    "kind": "concept",
+    "categories": [
+      "Software"
+    ],
+    "description": "Inventory management, stock adjustments and reorder alerts.",
+    "demoPath": "stockroom.html",
+    "cover": null
+  },
+  {
+    "id": "pulse",
+    "title": "Pulse Analytics",
+    "kind": "concept",
+    "categories": [
+      "Data"
+    ],
+    "description": "Interactive retail performance dashboard using synthetic data.",
+    "demoPath": "pulse.html",
+    "cover": null
+  },
+  {
+    "id": "market-lens",
+    "title": "Market Lens",
+    "kind": "concept",
+    "categories": [
+      "Data"
+    ],
+    "description": "Illustrative sales forecasting, holdout error and customer analysis.",
+    "demoPath": "market-lens.html",
+    "cover": null
+  },
+  {
+    "id": "poster-studies",
+    "title": "Poster Studies",
+    "kind": "concept",
+    "categories": [
+      "Creative"
+    ],
+    "description": "AI-assisted motorsport and music campaign poster concepts.",
+    "demoPath": "poster-studies.html",
+    "cover": "media/redline.webp",
+    "gallery": [
+      "media/redline.webp",
+      "media/after-signal-01.webp",
+      "media/after-signal-02.webp"
+    ],
+    "notes": "AI-assisted concept artwork, not commissioned or attributed to an individual founder."
+  }
+]
