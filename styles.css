@@ -75,3 +75,4 @@
 @media(max-width:800px){.mosaic{grid-template-areas:"web data" "web creative" "software software" "software software"}.tile-web .tile-title{font-size:clamp(48px,9vw,82px)}.tile-creative .tile-title{font-size:clamp(37px,6vw,63px)}}
 @media(max-width:540px){.mosaic{grid-template-areas:"web web" "web web" "data creative" "software software"}.tile-web .tile-title{font-size:clamp(65px,19vw,105px)}.tile-creative .tile-title{font-size:clamp(44px,12vw,70px)}}
 #builder{scroll-margin-top:105px}
+@media(max-width:540px){.form-fallback{align-items:stretch;flex-direction:column;gap:8px}.form-fallback button,.form-fallback a{display:inline-flex;align-items:center;min-height:44px}.form-fallback span{display:flex;align-items:center;gap:12px}}

@@ -159,7 +159,7 @@ const menuBtn=$('#menu-toggle'),mobile=$('#mobile-menu');
 menuBtn.addEventListener('click',()=>{
  const open=mobile.hidden;mobile.hidden=!open;menuBtn.setAttribute('aria-expanded',String(open));menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu');
 });
-$$('a',mobile).forEach(a=>a.addEventListener('click',()=>{mobile.hidden=true;menuBtn.setAttribute('aria-expanded','false')}));
+$$('a',mobile).forEach(a=>a.addEventListener('click',()=>{mobile.hidden=true;menuBtn.setAttribute('aria-expanded','false');menuBtn.setAttribute('aria-label','Open menu')}));
 const observer= 'IntersectionObserver' in window ? new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:.06}):null;
 $$('.reveal').forEach(el=>{if(observer)observer.observe(el);else el.classList.add('visible')});
 if(!reduced.matches&&window.matchMedia('(pointer:fine)').matches){

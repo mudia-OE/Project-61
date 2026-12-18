@@ -57,7 +57,7 @@ Set the following environment variables in **Vercel → Project Settings → Env
 | Variable | Visibility | Notes |
 |---|---|---|
 | \`RESEND_API_KEY\` | secret, server | Create a key at resend.com |
-| \`INQUIRY_TO_EMAIL\` | server | Recipient inbox, currently can be \`anticipate.peak@gmail.com\` |
+| \`INQUIRY_TO_EMAIL\` | server | Recipient inbox: \`project61studios@gmail.com\` |
 | \`INQUIRY_FROM_EMAIL\` | server | Verified Resend sender, e.g. \`Project 61 <inquiries@your-domain.com>\` |
 | \`TURNSTILE_SITE_KEY\` | public value, served by /api/config | Cloudflare Turnstile site key |
 | \`TURNSTILE_SECRET_KEY\` | secret, server | Cloudflare Turnstile secret |
