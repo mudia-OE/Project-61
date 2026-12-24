@@ -1,0 +1,47 @@
+[
+  {
+    "id": "anticipate",
+    "title": "Anticipate Research",
+    "kind": "published",
+    "categories": ["Web", "Data"],
+    "description": "An independent NBA research publication with original investigations, interactive player comparisons and statistical visualizations.",
+    "links": [
+      {"label": "Visit live publication", "url": "https://anticipate-peak.com/"},
+      {"label": "Instagram", "url": "https://www.instagram.com/anticipate.peak/"},
+      {"label": "YouTube", "url": "https://www.youtube.com/@AnticipatePeak"}
+    ]
+  },
+  {
+    "id": "project-61",
+    "title": "Project 61 Studio",
+    "kind": "internal",
+    "categories": ["Web"],
+    "description": "Our own studio website and digital identity."
+  },
+  {
+    "id": "switchback-web",
+    "title": "Switchback Yard Co. — Website",
+    "kind": "concept",
+    "categories": ["Web"],
+    "description": "A responsive service-business website for a fictional landscaping company, with clear services and a quote-request flow.",
+    "cover": "media/switchback-web-desktop.jpg",
+    "gallery": [
+      {"label": "Desktop homepage", "file": "media/switchback-web-desktop.jpg", "alt": "Switchback Yard Co. desktop homepage with service headline, illustrated yard and quote button"},
+      {"label": "Mobile homepage", "file": "media/switchback-web-mobile.jpg", "alt": "Switchback Yard Co. mobile homepage with responsive headline, quote button and yard illustration"},
+      {"label": "Quote request", "file": "media/switchback-web-quote.jpg", "alt": "Switchback Yard Co. quote form with yard cleanup selected"}
+    ],
+    "links": [{"label": "View live demo", "url": "https://switchback-site-five.vercel.app/"}]
+  },
+  {
+    "id": "switchback-campaign",
+    "title": "Switchback Spring Yard Cleanup Campaign",
+    "kind": "concept",
+    "categories": ["Creative"],
+    "description": "Completed campaign artwork by Folajimi Bello for the fictional Switchback Yard Co., shown as a presentation layout and story design.",
+    "cover": "media/switchback-campaign-presentation.webp",
+    "gallery": [
+      {"label": "Campaign presentation", "file": "media/switchback-campaign-presentation.webp", "alt": "Two-panel Switchback spring yard cleanup campaign presentation with illustration, service details and quote buttons"},
+      {"label": "Story design", "file": "media/switchback-campaign-story.webp", "alt": "Vertical Switchback spring yard cleanup campaign artwork with illustrated yard and quote button"}
+    ]
+  }
+]

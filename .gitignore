@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.vercel/
+.DS_Store
+coverage/
+playwright-report/
+test-results/
+dist/
+
+# This edit requires local-only review and rights clearance before publication.
+portfolio-demos/automotive-edit.html
+portfolio-demos/media/automotive-edit.mp4
+portfolio-demos/media/automotive-cover.jpg

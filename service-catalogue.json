@@ -1,0 +1,768 @@
+{
+  "currency": "CAD",
+  "taxes": "exclusive_when_applicable",
+  "products": [
+    {
+      "number": 1,
+      "id": "web-maintenance",
+      "division": "web",
+      "name": "P61 Website Maintenance",
+      "currency": "CAD",
+      "amount_cents": 4900,
+      "billing": "monthly",
+      "price_display": "starting_at",
+      "pricing_status": "approved_introductory_price",
+      "scope_status": "confirm_in_quote",
+      "includes": "Routine updates, health checks, supported backups and minor content changes.",
+      "excludes": "Major redesigns, new features and third-party fees.",
+      "estimated_delivery": "Monthly",
+      "installment_percentages": [
+        100
+      ],
+      "example_installments_cents": [
+        4900
+      ],
+      "cta": "request_onboarding"
+    },
+    {
+      "number": 2,
+      "id": "software-maintenance",
+      "division": "software",
+      "name": "P61 Software Maintenance",
+      "currency": "CAD",
+      "amount_cents": 9900,
+      "billing": "monthly",
+      "price_display": "starting_at",
+      "pricing_status": "approved_introductory_price",
+      "scope_status": "confirm_in_quote",
+      "includes": "Routine software updates, bug fixes, monitoring and minor adjustments.",
+      "excludes": "New features, major upgrades and infrastructure fees.",
+      "estimated_delivery": "Monthly",
+      "installment_percentages": [
+        100
+      ],
+      "example_installments_cents": [
+        9900
+      ],
+      "cta": "request_onboarding"
+    },
+    {
+      "number": 3,
+      "id": "monthly-analytics",
+      "division": "data",
+      "name": "P61 Monthly Analytics",
+      "currency": "CAD",
+      "amount_cents": 14900,
+      "billing": "monthly",
+      "price_display": "starting_at",
+      "pricing_status": "approved_introductory_price",
+      "scope_status": "confirm_in_quote",
+      "includes": "Agreed metrics, monthly reports, trends, visualizations and recommendations.",
+      "excludes": "Advanced modelling, custom dashboards and extra integrations.",
+      "estimated_delivery": "Monthly",
+      "installment_percentages": [
+        100
+      ],
+      "example_installments_cents": [
+        14900
+      ],
+      "cta": "request_onboarding"
+    },
+    {
+      "number": 4,
+      "id": "graphic-design-support",
+      "division": "creative",
+      "name": "P61 Graphic Design Support",
+      "currency": "CAD",
+      "amount_cents": null,
+      "billing": "monthly",
+      "price_display": "starting_at",
+      "pricing_status": "proposed_team_review",
+      "scope_status": "confirm_in_quote",
+      "includes": "Up to 10 standard graphics monthly; two revision rounds per design.",
+      "excludes": "Complex illustrations, rebranding and extra deliverables.",
+      "estimated_delivery": "Monthly",
+      "installment_percentages": [
+        100
+      ],
+      "example_installments_cents": [],
+      "cta": "request_onboarding"
+    },
+    {
+      "number": 5,
+      "id": "monthly-content-production",
+      "division": "creative",
+      "name": "P61 Monthly Content Production",
+      "currency": "CAD",
+      "amount_cents": 50000,
+      "billing": "monthly",
+      "price_display": "starting_at",
+      "pricing_status": "approved_introductory_price",
+      "scope_status": "confirm_in_quote",
+      "includes": "Six short-form edits, six graphics, content calendar and strategy consultation; two revision rounds per deliverable.",
+      "excludes": "Filming, ad spend, extra content and complex creative work.",
+      "estimated_delivery": "Monthly",
+      "installment_percentages": [
+        100
+      ],
+      "example_installments_cents": [
+        50000
+      ],
+      "cta": "request_onboarding"
+    },
+    {
+      "number": 6,
+      "id": "starter-website",
+      "division": "web",
+      "name": "P61 Starter Website",
+      "currency": "CAD",
+      "amount_cents": 35000,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "approved_introductory_price",
+      "scope_status": "confirm_in_quote",
+      "includes": "One custom responsive page, contact form, basic SEO, two revision rounds and deployment assistance.",
+      "excludes": "Hosting, domain, maintenance and extra pages.",
+      "estimated_delivery": "2\u20134 business days",
+      "installment_percentages": [
+        50,
+        50
+      ],
+      "example_installments_cents": [
+        17500,
+        17500
+      ],
+      "cta": "request_quote"
+    },
+    {
+      "number": 7,
+      "id": "professional-website",
+      "division": "web",
+      "name": "P61 Professional Website",
+      "currency": "CAD",
+      "amount_cents": 75000,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "approved_introductory_price",
+      "scope_status": "confirm_in_quote",
+      "includes": "Up to five pages, responsive design, basic SEO, forms, social links, two revision rounds and deployment assistance.",
+      "excludes": "Hosting, domain, maintenance and extra features.",
+      "estimated_delivery": "5\u201310 business days",
+      "installment_percentages": [
+        50,
+        50
+      ],
+      "example_installments_cents": [
+        37500,
+        37500
+      ],
+      "cta": "request_quote"
+    },
+    {
+      "number": 8,
+      "id": "business-pro-website",
+      "division": "web",
+      "name": "P61 Business Pro Website",
+      "currency": "CAD",
+      "amount_cents": 125000,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "approved_introductory_price",
+      "scope_status": "confirm_in_quote",
+      "includes": "Up to ten pages, responsive design, basic SEO, booking and analytics integrations, forms, two revision rounds and deployment assistance.",
+      "excludes": "Hosting, subscriptions and additional functionality.",
+      "estimated_delivery": "1\u20133 weeks",
+      "installment_percentages": [
+        40,
+        30,
+        30
+      ],
+      "example_installments_cents": [
+        50000,
+        37500,
+        37500
+      ],
+      "cta": "request_quote"
+    },
+    {
+      "number": 9,
+      "id": "ecommerce-website",
+      "division": "web",
+      "name": "P61 E-commerce Website",
+      "currency": "CAD",
+      "amount_cents": 180000,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "approved_introductory_price",
+      "scope_status": "confirm_in_quote",
+      "includes": "Storefront, catalogue, cart, secure payment integration, mobile optimization, basic SEO and two revision rounds.",
+      "excludes": "Hosting, platform fees, extensive product entry and advanced integrations.",
+      "estimated_delivery": "2\u20134 weeks",
+      "installment_percentages": [
+        40,
+        30,
+        30
+      ],
+      "example_installments_cents": [
+        72000,
+        54000,
+        54000
+      ],
+      "cta": "request_quote"
+    },
+    {
+      "number": 10,
+      "id": "website-redesign",
+      "division": "web",
+      "name": "P61 Website Redesign",
+      "currency": "CAD",
+      "amount_cents": 65000,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "approved_introductory_price",
+      "scope_status": "confirm_in_quote",
+      "includes": "Site audit, visual modernization, responsive layout, navigation, performance improvements, basic SEO and two revision rounds.",
+      "excludes": "Additional pages, advanced functionality and third-party fees.",
+      "estimated_delivery": "5\u201310 business days",
+      "installment_percentages": [
+        50,
+        50
+      ],
+      "example_installments_cents": [
+        32500,
+        32500
+      ],
+      "cta": "request_quote"
+    },
+    {
+      "number": 11,
+      "id": "business-automation",
+      "division": "software",
+      "name": "P61 Business Automation",
+      "currency": "CAD",
+      "amount_cents": 25000,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "approved_introductory_price",
+      "scope_status": "confirm_in_quote",
+      "includes": "Assessment and automation of one defined process, testing, implementation and documentation.",
+      "excludes": "Complex workflows, advanced integrations and subscriptions.",
+      "estimated_delivery": "2\u20135 business days",
+      "installment_percentages": [
+        50,
+        50
+      ],
+      "example_installments_cents": [
+        12500,
+        12500
+      ],
+      "cta": "request_quote"
+    },
+    {
+      "number": 12,
+      "id": "internal-business-tools",
+      "division": "software",
+      "name": "P61 Internal Business Tools",
+      "currency": "CAD",
+      "amount_cents": 100000,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "approved_introductory_price",
+      "scope_status": "confirm_in_quote",
+      "includes": "Requirements, custom interface, core workflow, basic database integration, testing, deployment and documentation.",
+      "excludes": "Extra features, advanced integrations and maintenance.",
+      "estimated_delivery": "1\u20133 weeks",
+      "installment_percentages": [
+        40,
+        30,
+        30
+      ],
+      "example_installments_cents": [
+        40000,
+        30000,
+        30000
+      ],
+      "cta": "request_quote"
+    },
+    {
+      "number": 13,
+      "id": "management-systems",
+      "division": "software",
+      "name": "P61 Management Systems",
+      "currency": "CAD",
+      "amount_cents": 250000,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "approved_introductory_price",
+      "scope_status": "confirm_in_quote",
+      "includes": "One limited-scope CRM, inventory, scheduling or project system; dashboard, database, authentication, permissions, testing and documentation.",
+      "excludes": "Advanced functionality, integrations and maintenance.",
+      "estimated_delivery": "3\u20136 weeks",
+      "installment_percentages": [
+        40,
+        30,
+        30
+      ],
+      "example_installments_cents": [
+        100000,
+        75000,
+        75000
+      ],
+      "cta": "request_quote"
+    },
+    {
+      "number": 14,
+      "id": "custom-web-application",
+      "division": "software",
+      "name": "P61 Custom Web Application",
+      "currency": "CAD",
+      "amount_cents": 300000,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "approved_introductory_price",
+      "scope_status": "confirm_in_quote",
+      "includes": "Limited-scope MVP: planning, responsive UI, frontend/backend, database, authentication, core functionality, testing and deployment.",
+      "excludes": "Advanced features, integrations and maintenance.",
+      "estimated_delivery": "4\u20138 weeks",
+      "installment_percentages": [
+        40,
+        30,
+        30
+      ],
+      "example_installments_cents": [
+        120000,
+        90000,
+        90000
+      ],
+      "cta": "request_quote"
+    },
+    {
+      "number": 15,
+      "id": "mobile-application",
+      "division": "software",
+      "name": "P61 Mobile Application",
+      "currency": "CAD",
+      "amount_cents": 500000,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "approved_introductory_price",
+      "scope_status": "confirm_in_quote",
+      "includes": "Limited cross-platform iOS/Android MVP, UI, backend, database, authentication, testing and app submission assistance.",
+      "excludes": "Store fees, advanced functionality, integrations and maintenance.",
+      "estimated_delivery": "6\u201312 weeks",
+      "installment_percentages": [
+        30,
+        40,
+        30
+      ],
+      "example_installments_cents": [
+        150000,
+        200000,
+        150000
+      ],
+      "cta": "request_quote"
+    },
+    {
+      "number": 16,
+      "id": "data-cleaning",
+      "division": "data",
+      "name": "P61 Data Cleaning",
+      "currency": "CAD",
+      "amount_cents": 10000,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "approved_introductory_price",
+      "scope_status": "confirm_in_quote",
+      "includes": "Quality assessment, agreed missing-value treatment, duplicate handling, standardization, validation, CSV/Excel output and change summary.",
+      "excludes": "Large datasets, complex transformations and integrations.",
+      "estimated_delivery": "1\u20133 business days",
+      "installment_percentages": [
+        50,
+        50
+      ],
+      "example_installments_cents": [
+        5000,
+        5000
+      ],
+      "cta": "request_quote"
+    },
+    {
+      "number": 17,
+      "id": "business-data-analysis",
+      "division": "data",
+      "name": "P61 Business Data Analysis",
+      "currency": "CAD",
+      "amount_cents": 25000,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "approved_introductory_price",
+      "scope_status": "confirm_in_quote",
+      "includes": "Dataset assessment, exploratory analysis, KPIs, statistical summaries, charts, trends and written recommendations.",
+      "excludes": "Advanced modelling, extensive cleaning and custom dashboards.",
+      "estimated_delivery": "2\u20135 business days",
+      "installment_percentages": [
+        50,
+        50
+      ],
+      "example_installments_cents": [
+        12500,
+        12500
+      ],
+      "cta": "request_quote"
+    },
+    {
+      "number": 18,
+      "id": "automated-reporting",
+      "division": "data",
+      "name": "P61 Automated Reporting",
+      "currency": "CAD",
+      "amount_cents": 35000,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "approved_introductory_price",
+      "scope_status": "confirm_in_quote",
+      "includes": "One reporting workflow, automated calculations, report template, KPI tracking, scheduling where supported, testing and documentation.",
+      "excludes": "Complex integrations, ongoing monitoring and subscription costs.",
+      "estimated_delivery": "3\u20137 business days",
+      "installment_percentages": [
+        50,
+        50
+      ],
+      "example_installments_cents": [
+        17500,
+        17500
+      ],
+      "cta": "request_quote"
+    },
+    {
+      "number": 19,
+      "id": "interactive-dashboard",
+      "division": "data",
+      "name": "P61 Interactive Dashboard",
+      "currency": "CAD",
+      "amount_cents": 60000,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "approved_introductory_price",
+      "scope_status": "confirm_in_quote",
+      "includes": "Requirements, interactive charts, KPI tracking, filters, agreed data sources, validation and documentation.",
+      "excludes": "Real-time pipelines, complex integrations and maintenance.",
+      "estimated_delivery": "1\u20132 weeks",
+      "installment_percentages": [
+        50,
+        50
+      ],
+      "example_installments_cents": [
+        30000,
+        30000
+      ],
+      "cta": "request_quote"
+    },
+    {
+      "number": 20,
+      "id": "advanced-analytics",
+      "division": "data",
+      "name": "P61 Advanced Analytics",
+      "currency": "CAD",
+      "amount_cents": 100000,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "approved_introductory_price",
+      "scope_status": "confirm_in_quote",
+      "includes": "Defined statistical or forecasting problem, data validation, modelling, evaluation, visualizations, methodology and report.",
+      "excludes": "Extensive data preparation, model deployment and ongoing monitoring.",
+      "estimated_delivery": "1\u20133 weeks",
+      "installment_percentages": [
+        40,
+        30,
+        30
+      ],
+      "example_installments_cents": [
+        40000,
+        30000,
+        30000
+      ],
+      "cta": "request_quote"
+    },
+    {
+      "number": 21,
+      "id": "short-form-video-editing",
+      "division": "creative",
+      "name": "P61 Short-Form Video Editing",
+      "currency": "CAD",
+      "amount_cents": 5000,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "approved_introductory_price",
+      "scope_status": "confirm_in_quote",
+      "includes": "One video up to 60 seconds, edits, colour correction, transitions, audio sync, captions, platform formatting and two revision rounds.",
+      "excludes": "Filming, licensed media and advanced motion graphics.",
+      "estimated_delivery": "1\u20133 business days",
+      "installment_percentages": [
+        100
+      ],
+      "example_installments_cents": [
+        5000
+      ],
+      "cta": "request_quote"
+    },
+    {
+      "number": 22,
+      "id": "promotional-video",
+      "division": "creative",
+      "name": "P61 Promotional Video",
+      "currency": "CAD",
+      "amount_cents": 15000,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "approved_introductory_price",
+      "scope_status": "confirm_in_quote",
+      "includes": "One video up to 90 seconds, footage editing, colour, branded titles, effects, audio and two revision rounds.",
+      "excludes": "Filming, licensed media and advanced animation.",
+      "estimated_delivery": "3\u20135 business days",
+      "installment_percentages": [
+        50,
+        50
+      ],
+      "example_installments_cents": [
+        7500,
+        7500
+      ],
+      "cta": "request_quote"
+    },
+    {
+      "number": 23,
+      "id": "video-content-bundle",
+      "division": "creative",
+      "name": "P61 Video Content Bundle",
+      "currency": "CAD",
+      "amount_cents": 40000,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "approved_introductory_price",
+      "scope_status": "confirm_in_quote",
+      "includes": "Ten short-form edits up to 60 seconds each, consistent brand styling, captions, effects and two revision rounds per video.",
+      "excludes": "Filming, licensed media and advanced animation.",
+      "estimated_delivery": "7\u201314 business days",
+      "installment_percentages": [
+        50,
+        50
+      ],
+      "example_installments_cents": [
+        20000,
+        20000
+      ],
+      "cta": "request_quote"
+    },
+    {
+      "number": 24,
+      "id": "marketing-strategy",
+      "division": "creative",
+      "name": "P61 Marketing Strategy",
+      "currency": "CAD",
+      "amount_cents": 15000,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "approved_introductory_price",
+      "scope_status": "confirm_in_quote",
+      "includes": "Brand review, audience and competitor research, channel recommendations, 30-day content calendar, metrics and written strategy.",
+      "excludes": "Ad spend, production and ongoing campaign management.",
+      "estimated_delivery": "3\u20135 business days",
+      "installment_percentages": [
+        50,
+        50
+      ],
+      "example_installments_cents": [
+        7500,
+        7500
+      ],
+      "cta": "request_quote"
+    },
+    {
+      "number": 25,
+      "id": "poster-design",
+      "division": "creative",
+      "name": "P61 Poster Design",
+      "currency": "CAD",
+      "amount_cents": null,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "proposed_team_review",
+      "scope_status": "confirm_in_quote",
+      "includes": "One poster, creative direction, typography, brand styling, two revision rounds, high-resolution digital and print-ready files.",
+      "excludes": "Printing and complex illustration.",
+      "estimated_delivery": "1\u20133 business days",
+      "installment_percentages": [
+        100
+      ],
+      "example_installments_cents": [],
+      "cta": "request_quote"
+    },
+    {
+      "number": 26,
+      "id": "event-flyer-design",
+      "division": "creative",
+      "name": "P61 Event Flyer Design",
+      "currency": "CAD",
+      "amount_cents": null,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "proposed_team_review",
+      "scope_status": "confirm_in_quote",
+      "includes": "One event flyer, typography, event details, social/print formats and two revision rounds.",
+      "excludes": "Printing and complex illustration.",
+      "estimated_delivery": "1\u20133 business days",
+      "installment_percentages": [
+        100
+      ],
+      "example_installments_cents": [],
+      "cta": "request_quote"
+    },
+    {
+      "number": 27,
+      "id": "social-media-graphic",
+      "division": "creative",
+      "name": "P61 Social Media Graphic",
+      "currency": "CAD",
+      "amount_cents": null,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "proposed_team_review",
+      "scope_status": "confirm_in_quote",
+      "includes": "One branded graphic, typography, platform formatting, two revision rounds and PNG/JPG files.",
+      "excludes": "Complex illustrations and additional variants.",
+      "estimated_delivery": "1\u20132 business days",
+      "installment_percentages": [
+        100
+      ],
+      "example_installments_cents": [],
+      "cta": "request_quote"
+    },
+    {
+      "number": 28,
+      "id": "social-media-graphics-bundle",
+      "division": "creative",
+      "name": "P61 Social Media Graphics Bundle",
+      "currency": "CAD",
+      "amount_cents": null,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "proposed_team_review",
+      "scope_status": "confirm_in_quote",
+      "includes": "Five branded graphics, platform formatting, two revision rounds per design and PNG/JPG files.",
+      "excludes": "Complex illustrations and additional designs.",
+      "estimated_delivery": "3\u20135 business days",
+      "installment_percentages": [
+        50,
+        50
+      ],
+      "example_installments_cents": [],
+      "cta": "request_quote"
+    },
+    {
+      "number": 29,
+      "id": "logo-design",
+      "division": "creative",
+      "name": "P61 Logo Design",
+      "currency": "CAD",
+      "amount_cents": null,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "proposed_team_review",
+      "scope_status": "confirm_in_quote",
+      "includes": "Brand consultation, three logo concepts, two revision rounds, primary/secondary and monochrome variants, PNG/SVG/PDF and palette.",
+      "excludes": "Full brand identity and additional assets.",
+      "estimated_delivery": "3\u20135 business days",
+      "installment_percentages": [
+        50,
+        50
+      ],
+      "example_installments_cents": [],
+      "cta": "request_quote"
+    },
+    {
+      "number": 30,
+      "id": "brand-identity-package",
+      "division": "creative",
+      "name": "P61 Brand Identity Package",
+      "currency": "CAD",
+      "amount_cents": null,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "proposed_team_review",
+      "scope_status": "confirm_in_quote",
+      "includes": "Logo development, three initial concepts, palette, typography, three social graphics, guidelines, two revision rounds and vector files.",
+      "excludes": "Extra branded materials and advanced illustration.",
+      "estimated_delivery": "5\u201310 business days",
+      "installment_percentages": [
+        50,
+        50
+      ],
+      "example_installments_cents": [],
+      "cta": "request_quote"
+    },
+    {
+      "number": 31,
+      "id": "product-artwork",
+      "division": "creative",
+      "name": "P61 Product Artwork",
+      "currency": "CAD",
+      "amount_cents": null,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "proposed_team_review",
+      "scope_status": "confirm_in_quote",
+      "includes": "One custom product artwork, product formatting, two revision rounds, high-resolution files and vector where applicable.",
+      "excludes": "Complex illustrations, printing, manufacturing and rights beyond agreed license.",
+      "estimated_delivery": "3\u20135 business days",
+      "installment_percentages": [
+        50,
+        50
+      ],
+      "example_installments_cents": [],
+      "cta": "request_quote"
+    },
+    {
+      "number": 32,
+      "id": "custom-illustration",
+      "division": "creative",
+      "name": "P61 Custom Illustration",
+      "currency": "CAD",
+      "amount_cents": null,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "proposed_team_review",
+      "scope_status": "confirm_in_quote",
+      "includes": "Concept sketches, one digital illustration, palette, two revision rounds, high-resolution files and agreed usage rights.",
+      "excludes": "Complex artwork, animation and extended licensing.",
+      "estimated_delivery": "3\u20137 business days",
+      "installment_percentages": [
+        50,
+        50
+      ],
+      "example_installments_cents": [],
+      "cta": "request_quote"
+    },
+    {
+      "number": 33,
+      "id": "marketing-design-package",
+      "division": "creative",
+      "name": "P61 Marketing Design Package",
+      "currency": "CAD",
+      "amount_cents": null,
+      "billing": "one_time",
+      "price_display": "starting_at",
+      "pricing_status": "proposed_team_review",
+      "scope_status": "confirm_in_quote",
+      "includes": "Five graphics, two posters or flyers, one ad banner, campaign styling and two revision rounds per design.",
+      "excludes": "Printing, ad spend and extra deliverables.",
+      "estimated_delivery": "5\u20137 business days",
+      "installment_percentages": [
+        50,
+        50
+      ],
+      "example_installments_cents": [],
+      "cta": "request_quote"
+    }
+  ]
+}
