@@ -11,9 +11,8 @@ test('production build requires a confirmed canonical origin',()=>{
 });
 test('built pages have crawlable content, unique canonicals and a matching sitemap',()=>{
  execFileSync(process.execPath,['scripts/build.mjs'],{cwd:root,env:{...process.env,SITE_URL:'https://studio.example.com',BUILD_MODE:'',VERCEL_ENV:'production'}});
- const files=['index.html','services.html','web-design.html','software-automation.html','data-analytics.html','creative-services.html','anticipate.html','billing.html','terms.html','refund-policy.html','privacy.html'];
- const paths=['/','/services','/services/web-design','/services/software-automation','/services/data-analytics','/services/creative-services','/work/anticipate','/billing','/terms','/refund-policy','/privacy'];
- const actual=['index.html','services.html',...files.slice(2,6).map(x=>'services/'+x),'work/anticipate.html',...files.slice(7)];
+ const paths=['/','/services','/services/web-design','/services/software-automation','/services/data-analytics','/services/creative-services','/work/anticipate','/work/larry-bird-reel','/work/switchback-web','/work/switchback-campaign','/billing','/terms','/refund-policy','/privacy'];
+ const actual=['index.html','services.html',...['web-design','software-automation','data-analytics','creative-services'].map(x=>'services/'+x+'.html'),...['anticipate','larry-bird-reel','switchback-web','switchback-campaign'].map(x=>'work/'+x+'.html'),...['billing','terms','refund-policy','privacy'].map(x=>x+'.html')];
  const sitemap=read('sitemap.xml');
  actual.forEach((file,i)=>{
   const html=read(file),url='https://studio.example.com'+paths[i];
@@ -25,12 +24,17 @@ test('built pages have crawlable content, unique canonicals and a matching sitem
  assert.match(read('services.html'),/WEB DESIGN FOR SMALL BUSINESSES/);
  assert.match(read('services/web-design.html'),/REQUEST A QUOTE/);
  assert.match(read('work/anticipate.html'),/No traffic, revenue, conversion or ranking result is claimed/);
+ assert.match(read('work/larry-bird-reel.html'),/3,987 views/);
+ assert.match(read('work/switchback-web.html'),/VIEW LIVE DEMO/);
+ assert.match(read('work/switchback-campaign.html'),/Folajimi Bello/);
+ assert.ok(!fs.existsSync(path.join(root,'dist/portfolio-demos/media/automotive-edit.mp4')));
+ for(const old of ['northline','forma','fieldwork','stockroom','pulse','market-lens'])assert.ok(!fs.existsSync(path.join(root,'dist/portfolio-demos',old+'.html')));
  assert.match(read('robots.txt'),/Sitemap: https:\/\/studio\.example\.com\/sitemap\.xml/);
  assert.equal((sitemap.match(/<loc>/g)||[]).length,actual.length);
 });
 test('preview build is blocked from search without using a temporary canonical host',()=>{
  execFileSync(process.execPath,['scripts/build.mjs'],{cwd:root,env:{...process.env,SITE_URL:'',BUILD_MODE:'preview',VERCEL_ENV:'preview'}});
- for(const file of ['index.html','services.html','services/web-design.html','work/anticipate.html']){
+ for(const file of ['index.html','services.html','services/web-design.html','work/anticipate.html','work/switchback-web.html']){
   assert.match(read(file),/name="robots" content="noindex,nofollow"/);
   assert.ok(!read(file).includes('rel="canonical"'));
  }

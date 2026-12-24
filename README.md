@@ -8,11 +8,10 @@ A custom, interactive creative and technology studio portfolio for **creative, d
 
 - Experimental asymmetric four-world mosaic, compact interactive navigation and discipline-specific expansions.
 - Bold custom visual system with coral, lime, cyan and lavender accents.
-- Eight interactive portfolio entries, separating independent published work from original demonstrations.
-- Original **61 / CUT** generative silent motion study with play/pause/scrub.
-- Original **61 / SIGNAL** synthetic data exploration with real recalculation and CSV export.
-- Original **61 / FRAME** fictional brand concept with live layout/palette switching.
-- Original **61 / FLOW** local workflow tool with operational nodes, reorder/remove, error states and exports.
+- Portfolio entries distinguish independent published work, studio work, and fictional concepts.
+- Switchback Yard Co. website concept links to its live demo, with authentic desktop, mobile, and quote-flow screenshots.
+- Folajimi Bello's completed Switchback campaign artwork and an owner-approved 15-second motion piece are displayed as fictional campaign work.
+- The Larry Bird Anticipate Reel links to the published post and reports observed December 24, 2026 metrics without claiming causation.
 - Five-stage intake form with review step, validation and copy/email fallback.
 - Vercel serverless email delivery through Resend, protected by server-validated Cloudflare Turnstile.
 - Accessible dialogs, keyboard controls, mobile layouts and reduced-motion mode.
@@ -85,16 +84,15 @@ Do not commit any API keys, private inbox tokens or domains with secrets.
 
 ## Project media and attribution
 
-Existing portfolio examples are described factually. NBA and automotive videos have **not been embedded in the public branch** because display rights for all footage/music must be confirmed. Substitute owned or appropriately licensed media when cleared. Portfolio comparisons between two Anticipate Reels are observational, not proof of editing causality.
-
-The four original demos have no copyrighted external footage or customer data. \`61 / SIGNAL\` and \`61 / FLOW\` explicitly use synthetic sample data.
+Existing portfolio examples are described factually. The Larry Bird Reel is linked, not embedded. The automotive edit remains a text-only showcase until display rights for its source footage and music are confirmed; the build excludes its media files. The Switchback campaign video is a web-compatible remux of the supplied MOV, with footage and audio display rights confirmed by the studio owner. No video autoplays. The Switchback website and campaign represent a fictional business, not a customer commission.
 
 ## Editing content
 
 - \`index.html\` — page structure, mosaic and project cards
 - \`styles.css\` — design tokens, responsive layout, animation
 - \`app.js\` — world state, project gallery and modal
-- \`demos.js\` — four interactive demonstration engines
+- \`portfolio-manifest.json\` — supplemental portfolio entries and media metadata
+- \`scripts/build.mjs\` — service and case-study routes, metadata, sitemap, and public media selection
 - \`inquiry.js\` — intake wizard, client-side checks and Turnstile initialization
 - \`api/config.js\` — exposes safe public form configuration
 - \`api/inquiries.js\` — secured email delivery

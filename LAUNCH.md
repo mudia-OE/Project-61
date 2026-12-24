@@ -25,7 +25,7 @@ Indexable routes: `/`, `/services`, `/services/web-design`, `/services/software-
 
 ## Launch day, after approval
 
-1. Confirm `SITE_URL` and domain redirects, build the production deployment, then check all eleven sitemap URLs return canonical HTTP 200 pages. Check alternate production hosts return permanent redirects and `/robots.txt` references the canonical sitemap.
+1. Confirm `SITE_URL` and domain redirects, build the production deployment, then check every sitemap URL returns a canonical HTTP 200 page. Check alternate production hosts return permanent redirects and `/robots.txt` references the canonical sitemap.
 2. Inspect the home page and four service pages on desktop and phone; follow every quote CTA into the preselected inquiry world. Send one inquiry only to the test inbox, confirm delivery and no card charge, then restore the production recipient.
 3. Verify the domain in Google Search Console, submit `/sitemap.xml`, and use URL Inspection on `/`, `/services/web-design`, `/services/software-automation`, `/services/data-analytics`, and `/services/creative-services`.
 4. Preview the home and service share cards in the actual social platforms. Add UTM-tagged canonical service or case-study links to confirmed studio profiles, e.g. `?utm_source=instagram&utm_medium=social&utm_campaign=launch`; keep canonical tags free of UTMs.
@@ -34,7 +34,7 @@ Indexable routes: `/`, `/services`, `/services/web-design`, `/services/software-
 ## Organic distribution tied to real work
 
 1. Publish a short Anticipate breakdown linking to `/work/anticipate` and `/services/web-design`, showing the editorial site and interactive comparisons without claiming traffic or sales results.
-2. Share a short walkthrough of the original 61 / FLOW demo, clearly labelled a demo, linking to `/services/software-automation`.
+2. Share the Switchback website concept and its working quote-flow demo, clearly labelled a fictional business, linking to `/work/switchback-web` and `/services/web-design`.
 3. Share a before/after explanation of the studio's own responsive web design choices, linking to `/services/web-design`. Use approved Project 61 profile links only; no bulk outreach or purchased links.
 
 ## Review after 7–14 days

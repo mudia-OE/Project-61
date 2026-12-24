@@ -56,7 +56,11 @@ function formatBrief(data){
  'Timeline: '+data.timeline,'References: '+(data.references||'—'), '',
  'Name: '+(data.name||'—'),'Email: '+(data.email||'—'),'Organization: '+(data.company||'—')].join('\n');
 }
-function updateReview(){field('review-box').textContent=formatBrief(brief())}
+function updateReview(){
+ const data=brief(),mount=field('review-box');mount.replaceChildren();
+ const rows=[['Service',serviceLabels[data.service]||'Not selected'],['Deliverables',data.deliverables.join(', ')||'Not selected'],['Project',data.description||'Not provided'],['Budget',data.budget],['Timeline',data.timeline],['References',data.references||'—']];
+ rows.forEach(([label,value])=>{const row=document.createElement('div'),key=document.createElement('strong'),detail=document.createElement('span');row.className='review-row';key.textContent=label;detail.textContent=value;row.append(key,detail);mount.append(row)});
+}
 function validate(index){
  const data=brief();
  if(index===0&&!data.service)return 'Choose a world to continue.';
@@ -74,6 +78,7 @@ function showStep(i){
  steps.forEach((el,j)=>{el.hidden=j!==i});
  back.hidden=i===0;next.hidden=i===4;send.hidden=i!==4;
  field('builder-current').textContent=String(i+1).padStart(2,'0');
+ field('mobile-step-count').textContent='Step '+(i+1)+' of 5';
  field('rail-progress-fill').style.width=((i+1)/5*100)+'%';
  field('builder-step-title').textContent=['CHOOSE YOUR WORLD','DEFINE THE NEED','DESCRIBE THE IDEA','TIME + BUDGET','SAY HELLO'][i];
  if(i===4)updateReview();
@@ -87,6 +92,7 @@ next.addEventListener('click',()=>{
  showStep(Math.min(4,step+1));
 });
 back.addEventListener('click',()=>showStep(Math.max(0,step-1)));
+form.querySelectorAll('[data-edit-step]').forEach(button=>button.addEventListener('click',()=>showStep(Number(button.dataset.editStep))));
 form.querySelectorAll('input[name="service"]').forEach(el=>el.addEventListener('change',()=>{selectedProductId='';renderDeliverables()}));
 field('project-description').addEventListener('input',()=>{field('description-count').textContent=field('project-description').value.length+' / 2500'});
 copy.addEventListener('click',async()=>{
@@ -121,6 +127,15 @@ document.addEventListener('click',event=>{
  if(location.hash!=='#start')history.pushState(null,'','#start');
  requestAnimationFrame(()=>field('builder').scrollIntoView({behavior:'smooth',block:'start'}));
 });
+// Keep the focused field above the software keyboard on browsers with a visual viewport.
+const keepFieldVisible=()=>{
+ const active=document.activeElement,viewport=window.visualViewport;
+ if(!viewport||!active||!form.contains(active)||!active.matches('input,textarea,select'))return;
+ const bounds=active.getBoundingClientRect(),bottom=viewport.offsetTop+viewport.height;
+ if(bounds.bottom>bottom-24)active.scrollIntoView({block:'center',behavior:'instant'});
+};
+form.addEventListener('focusin',()=>requestAnimationFrame(keepFieldVisible));
+window.visualViewport?.addEventListener('resize',()=>requestAnimationFrame(keepFieldVisible));
 // Portfolio cards are added after the browser's initial hash jump. Align the
 // request form again once that content has its final height.
 if(location.hash==='#start'||location.pathname==='/start'){

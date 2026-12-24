@@ -20,29 +20,25 @@ const configured={RESEND_API_KEY:'re_test',INQUIRY_TO_EMAIL:'studio@example.com'
 function good(){return {service:'creative',deliverables:['Short-form videos'],other:'',description:'I need a story-led vertical video for our organization.',budget:'$150–$500',timeline:'Within 2–4 weeks',references:'',name:'Example Buyer',email:'buyer@example.com',company:'Sample',consent:true,website:'',turnstileToken:'valid-challenge-token'}}
 test('all public assets exist and client scripts parse',()=>{
  const html=read('index.html');
- for(const item of ['styles.css','app.js','portfolio.js','portfolio-manifest.json','demos.js','inquiry.js','favicon.svg','og.svg','privacy.html'])assert.ok(fs.existsSync(path.join(root,item)),item+' missing');
- for(const script of ['app.js','portfolio.js','demos.js','inquiry.js'])assert.doesNotThrow(()=>new vm.Script(read(script),{filename:script}));
+ for(const item of ['styles.css','app.js','portfolio.js','portfolio-manifest.json','inquiry.js','favicon.svg','og.svg','privacy.html'])assert.ok(fs.existsSync(path.join(root,item)),item+' missing');
+ for(const script of ['app.js','portfolio.js','inquiry.js'])assert.doesNotThrow(()=>new vm.Script(read(script),{filename:script}));
  for(const id of ['mosaic','world-detail','project-grid','project-dialog','project-form','step-submit','copy-brief'])assert.ok(html.includes('id="'+id+'"'),'Missing #'+id);
  const cards=[...html.matchAll(/data-project="([^"]+)"/g)];
- assert.equal(cards.length,8,'Expected eight original case studies/demos');
+ assert.equal(cards.length,6,'Expected six core portfolio cards');
  assert.ok(!html.includes('61st idea'),'Private origin story leaked into homepage');
 });
-test('supplied portfolio entries, prototype pages and poster media are complete',()=>{
+test('portfolio entries and supplied media are complete without retired projects',()=>{
  const entries=JSON.parse(read('portfolio-manifest.json'));
- assert.equal(entries.length,9);
+ assert.equal(entries.length,4);
  assert.equal(new Set(entries.map(entry=>entry.id)).size,entries.length);
  const byId=Object.fromEntries(entries.map(entry=>[entry.id,entry]));
- for(const [id,categories] of Object.entries({anticipate:['Web','Data'],forma:['Web','Software'],'poster-studies':['Creative']}))assert.deepEqual(byId[id].categories,categories);
- for(const id of ['northline','forma','fieldwork','stockroom','pulse','market-lens']){
-  const demo=byId[id].demoPath;
-  assert.ok(fs.existsSync(path.join(root,'portfolio-demos',demo)),id+' demo missing');
-  for(const script of read('portfolio-demos/'+demo).matchAll(/<script>([\s\S]*?)<\/script>/g))assert.doesNotThrow(()=>new vm.Script(script[1]),id+' demo script invalid');
- }
- for(const image of byId['poster-studies'].gallery)assert.ok(fs.existsSync(path.join(root,'portfolio-demos',image)),image+' missing');
+ for(const [id,categories] of Object.entries({anticipate:['Web','Data'],'switchback-web':['Web'],'switchback-campaign':['Creative']}))assert.deepEqual(byId[id].categories,categories);
+ for(const id of ['switchback-web','switchback-campaign'])for(const image of byId[id].gallery)assert.ok(fs.existsSync(path.join(root,'portfolio-demos',image.file)),image.file+' missing');
  assert.deepEqual(byId.anticipate.links.map(link=>link.url),['https://anticipate-peak.com/','https://www.instagram.com/anticipate.peak/','https://www.youtube.com/@AnticipatePeak']);
  assert.ok(read('index.html').includes('Automotive Motion Edit'));
- assert.ok(fs.existsSync(path.join(root,'portfolio-demos/media/automotive-edit.mp4')));
- assert.ok(fs.existsSync(path.join(root,'portfolio-demos/media/automotive-cover.jpg')));
+ assert.ok(fs.existsSync(path.join(root,'portfolio-demos/media/switchback-spring-cleanup.mp4')));
+ assert.ok(read('app.js').includes('https://www.instagram.com/p/DfRCwRwh_RR/'));
+ assert.doesNotMatch(read('index.html')+read('app.js')+read('portfolio-manifest.json'),/Northline|Forma Supply|Fieldwork|Stockroom|Pulse Analytics|Market Lens|61 \/ FRAME|61 \/ FLOW|61 \/ SIGNAL|Poster Studies|Charles Barkley/i);
  assert.ok(!/afterhours|coffee/i.test(read('index.html')+read('app.js')));
 });
 test('missing server configuration reports offline delivery',async()=>{

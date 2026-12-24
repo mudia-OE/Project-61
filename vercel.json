@@ -21,12 +21,8 @@
       "destination": "/index.html"
     },
     {
-      "source": "/work/anticipate",
-      "destination": "/work/anticipate.html"
-    },
-    {
       "source": "/work/:slug",
-      "destination": "/index.html"
+      "destination": "/work/:slug.html"
     },
     {
       "source": "/services/:slug",
